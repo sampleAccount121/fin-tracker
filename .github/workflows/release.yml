@@ -34,9 +34,9 @@ jobs:
         run: npm run build
 
       - name: Create changelog
-        run: 
+        run: |
           echo "# Release ${{ inputs.version }} " > CHANGELOG.md
-          echo "Released on &=${date -u+%Y-%m-%d)" >> CHANGELOG.md
+          echo "Released on ${date -u +%Y-%m-%d)" >> CHANGELOG.md
 
       - name: Upload release artifacts
         uses: actions/upload-artifact@v4
