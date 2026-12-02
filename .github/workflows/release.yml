@@ -47,7 +47,7 @@ jobs:
               CHANGELOG.md
 
       - name: Create Github Release
-        uses: softprops/actions-gh-release@v2
+        uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ inputs.version }}
           name: Release v${{ inputs.version }}
