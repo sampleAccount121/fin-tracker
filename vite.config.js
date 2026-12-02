@@ -8,6 +8,7 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  base: '/fin-tracker/',
   server: {
     host: '0.0.0.0',
     watch: {
