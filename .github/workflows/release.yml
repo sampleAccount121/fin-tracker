@@ -35,8 +35,8 @@ jobs:
 
       - name: Create changelog
         run: |
-          echo "# Release ${{ inputs.version }} " > CHANGELOG.md
-          echo "Released on ${date -u +%Y-%m-%d)" >> CHANGELOG.md
+          echo Release-${{ inputs.version }} > CHANGELOG.md 
+          date -u +%Y-%m-%d >> CHANGELOG.md
 
       - name: Upload release artifacts
         uses: actions/upload-artifact@v4
