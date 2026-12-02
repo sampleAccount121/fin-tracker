@@ -1,0 +1,57 @@
+name: Reusable Release Workflow
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/setup-checkout@v4
+
+      - name: Setup node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          
+      - name: Installl dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm run test
+
+      - name: Build project
+        run: npm run build
+
+      - name: Create changelog
+        run: 
+          echo "# Release ${{ inputs.version }} " > CHANGELOG.md
+          echo "Released on &=${date -u+%Y-%m-%d)" >> CHANGELOG.md
+
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: finance-dashboard-${{ inputs.version }}
+          path: |
+              dist/
+              CHANGELOG.md
+
+      - name: Create Github Release
+        uses: softprops/actions-gh-release@v2
+        with:
+          tag_name: v${{ inputs.version }}
+          name: Release v${{ inputs.version }}
+          body_path: CHANGELOG.md
+          files: |
+            dist/**/*
+            CHANGELOG.md
