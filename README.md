@@ -18,7 +18,7 @@ A simple finance dashboard built using React and Vite
 
 - `npm install` - Install dependencies
 - `npm run dev` - Start development server
-
-This project uses Github Actions for continuous integration and automated releases.
 - `npm test` - Run tests
 - `npm run build` - Build the project
+
+This project uses Github Actions for continuous integration and automated releases.
